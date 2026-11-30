@@ -1,3 +1,9 @@
+roboparty-lidar (0.2.1-1) stable; urgency=medium
+
+  * Do not enable the systemd services on install.
+
+ -- wentywenty <2321901849@qq.com>  Mon, 30 Nov 2026 18:46:53 +0800
+
 roboparty-lidar (0.2.0-1) stable; urgency=medium
 
   * Integrate Livox SDK2 and livox_ros_driver2 for the Livox MID-360.
