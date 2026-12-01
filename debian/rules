@@ -23,9 +23,14 @@ override_dh_auto_configure:
 override_dh_auto_install:
 	dh_auto_install
 	install -D -m 0755 scripts/roboparty-lidar-net debian/$(PKG_NAME)$(INSTALL_PREFIX)/bin/roboparty-lidar-net
-	install -D -m 0644 debian/roboparty-lidar-net.service debian/$(PKG_NAME)/lib/systemd/system/roboparty-lidar-net.service
-	install -D -m 0644 debian/roboparty-lidar.service debian/$(PKG_NAME)/lib/systemd/system/roboparty-lidar.service
-	sed -i 's|@ROS_DISTRO@|$(ROS_DISTRO)|g' debian/$(PKG_NAME)/lib/systemd/system/roboparty-lidar.service
+	# dh_installsystemd only picks up units named after the package, so install
+	# the network helper unit here.
+	install -D -m 0644 debian/roboparty-lidar-net.service debian/$(PKG_NAME)/usr/lib/systemd/system/roboparty-lidar-net.service
+	# Substitute @ROS_DISTRO@ in the source unit, then let dh_installsystemd
+	# install roboparty-lidar.service once into usr/lib/systemd/system. Do not
+	# also copy it to lib/systemd/system: on usrmerged systems that is the same
+	# path, and dpkg fails to unpack the duplicate.
+	sed -i 's|@ROS_DISTRO@|$(ROS_DISTRO)|g' debian/roboparty-lidar.service
 	install -D -m 0644 debian/roboparty-lidar.default debian/$(PKG_NAME)/etc/default/roboparty-lidar
 
 override_dh_auto_clean:
